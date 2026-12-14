@@ -26,7 +26,7 @@ jobs:
         run: echo "EXPO_TOKEN not set; nothing to publish."
       - uses: actions/checkout@v5
         if: env.EXPO_TOKEN != ''
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         if: env.EXPO_TOKEN != ''
         with: { node-version: 24, cache: npm }
       - if: env.EXPO_TOKEN != ''
