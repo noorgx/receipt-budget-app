@@ -17,7 +17,7 @@ jobs:
     name: lint, types, contract
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci --no-audit --no-fund
@@ -34,7 +34,7 @@ jobs:
     name: core + API tests (Testcontainers Postgres 17, Valkey 8)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci --no-audit --no-fund
@@ -45,7 +45,7 @@ jobs:
     name: mobile tests + web bundle
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci --no-audit --no-fund
@@ -60,7 +60,7 @@ jobs:
       run:
         working-directory: deploy/terraform
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: hashicorp/setup-terraform@v3
         with: { terraform_version: 1.14.x }
       - run: terraform fmt -check -recursive
@@ -71,7 +71,7 @@ jobs:
     name: image build and scans
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: docker build -f apps/api/Dockerfile -t receipts-api:ci .
       - name: Trivy image (fixable high and critical)
         uses: aquasecurity/trivy-action@v0.36.0
