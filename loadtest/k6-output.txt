@@ -1,0 +1,323 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: k6.js
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 600 max VUs, 1m30s max duration (incl. graceful stop):
+              * sync: 100.00 iterations/s for 1m0s (maxVUs: 50-200, exec: syncRound, gracefulStop: 30s)
+              * uploads: 20.00 iterations/s for 1m0s (maxVUs: 100-400, exec: upload, gracefulStop: 30s)
+
+
+Run       [ 100% ] setup()
+sync      [   0% ]
+uploads   [   0% ]
+
+running (0m02.0s), 010/150 VUs, 41 complete and 0 interrupted iterations
+sync      [   1% ] 001/050 VUs  0m00.4s/1m0s  100.00 iters/s
+uploads   [   1% ] 009/100 VUs  0m00.4s/1m0s  20.00 iters/s
+
+running (0m03.0s), 012/150 VUs, 159 complete and 0 interrupted iterations
+sync      [   2% ] 001/050 VUs  0m01.4s/1m0s  100.00 iters/s
+uploads   [   2% ] 011/100 VUs  0m01.4s/1m0s  20.00 iters/s
+
+running (0m04.0s), 011/150 VUs, 280 complete and 0 interrupted iterations
+sync      [   4% ] 001/050 VUs  0m02.4s/1m0s  100.00 iters/s
+uploads   [   4% ] 010/100 VUs  0m02.4s/1m0s  20.00 iters/s
+
+running (0m05.0s), 011/150 VUs, 400 complete and 0 interrupted iterations
+sync      [   6% ] 001/050 VUs  0m03.4s/1m0s  100.00 iters/s
+uploads   [   6% ] 010/100 VUs  0m03.4s/1m0s  20.00 iters/s
+
+running (0m06.0s), 011/150 VUs, 520 complete and 0 interrupted iterations
+sync      [   7% ] 001/050 VUs  0m04.4s/1m0s  100.00 iters/s
+uploads   [   7% ] 010/100 VUs  0m04.4s/1m0s  20.00 iters/s
+
+running (0m07.0s), 012/150 VUs, 639 complete and 0 interrupted iterations
+sync      [   9% ] 001/050 VUs  0m05.4s/1m0s  100.00 iters/s
+uploads   [   9% ] 011/100 VUs  0m05.4s/1m0s  20.00 iters/s
+
+running (0m08.0s), 012/150 VUs, 759 complete and 0 interrupted iterations
+sync      [  11% ] 001/050 VUs  0m06.4s/1m0s  100.00 iters/s
+uploads   [  11% ] 011/100 VUs  0m06.4s/1m0s  20.00 iters/s
+
+running (0m09.0s), 011/150 VUs, 880 complete and 0 interrupted iterations
+sync      [  12% ] 001/050 VUs  0m07.4s/1m0s  100.00 iters/s
+uploads   [  12% ] 010/100 VUs  0m07.4s/1m0s  20.00 iters/s
+
+running (0m10.0s), 012/150 VUs, 999 complete and 0 interrupted iterations
+sync      [  14% ] 001/050 VUs  0m08.4s/1m0s  100.00 iters/s
+uploads   [  14% ] 011/100 VUs  0m08.4s/1m0s  20.00 iters/s
+
+running (0m11.0s), 014/150 VUs, 1117 complete and 0 interrupted iterations
+sync      [  16% ] 003/050 VUs  0m09.4s/1m0s  100.00 iters/s
+uploads   [  16% ] 011/100 VUs  0m09.4s/1m0s  20.00 iters/s
+
+running (0m12.0s), 013/150 VUs, 1238 complete and 0 interrupted iterations
+sync      [  17% ] 002/050 VUs  0m10.4s/1m0s  100.00 iters/s
+uploads   [  17% ] 011/100 VUs  0m10.4s/1m0s  20.00 iters/s
+
+running (0m13.0s), 012/150 VUs, 1359 complete and 0 interrupted iterations
+sync      [  19% ] 001/050 VUs  0m11.4s/1m0s  100.00 iters/s
+uploads   [  19% ] 011/100 VUs  0m11.4s/1m0s  20.00 iters/s
+
+running (0m14.0s), 012/150 VUs, 1479 complete and 0 interrupted iterations
+sync      [  21% ] 001/050 VUs  0m12.4s/1m0s  100.00 iters/s
+uploads   [  21% ] 011/100 VUs  0m12.4s/1m0s  20.00 iters/s
+
+running (0m15.0s), 012/150 VUs, 1599 complete and 0 interrupted iterations
+sync      [  22% ] 001/050 VUs  0m13.4s/1m0s  100.00 iters/s
+uploads   [  22% ] 011/100 VUs  0m13.4s/1m0s  20.00 iters/s
+
+running (0m16.0s), 012/150 VUs, 1719 complete and 0 interrupted iterations
+sync      [  24% ] 001/050 VUs  0m14.4s/1m0s  100.00 iters/s
+uploads   [  24% ] 011/100 VUs  0m14.4s/1m0s  20.00 iters/s
+
+running (0m17.0s), 011/150 VUs, 1840 complete and 0 interrupted iterations
+sync      [  26% ] 001/050 VUs  0m15.4s/1m0s  100.00 iters/s
+uploads   [  26% ] 010/100 VUs  0m15.4s/1m0s  20.00 iters/s
+
+running (0m18.0s), 012/150 VUs, 1959 complete and 0 interrupted iterations
+sync      [  27% ] 001/050 VUs  0m16.4s/1m0s  100.00 iters/s
+uploads   [  27% ] 011/100 VUs  0m16.4s/1m0s  20.00 iters/s
+
+running (0m19.0s), 011/150 VUs, 2080 complete and 0 interrupted iterations
+sync      [  29% ] 001/050 VUs  0m17.4s/1m0s  100.00 iters/s
+uploads   [  29% ] 010/100 VUs  0m17.4s/1m0s  20.00 iters/s
+
+running (0m20.0s), 012/150 VUs, 2199 complete and 0 interrupted iterations
+sync      [  31% ] 001/050 VUs  0m18.4s/1m0s  100.00 iters/s
+uploads   [  31% ] 011/100 VUs  0m18.4s/1m0s  20.00 iters/s
+
+running (0m21.0s), 012/150 VUs, 2319 complete and 0 interrupted iterations
+sync      [  32% ] 001/050 VUs  0m19.4s/1m0s  100.00 iters/s
+uploads   [  32% ] 011/100 VUs  0m19.4s/1m0s  20.00 iters/s
+
+running (0m22.0s), 012/150 VUs, 2439 complete and 0 interrupted iterations
+sync      [  34% ] 001/050 VUs  0m20.4s/1m0s  100.00 iters/s
+uploads   [  34% ] 011/100 VUs  0m20.4s/1m0s  20.00 iters/s
+
+running (0m23.0s), 011/150 VUs, 2560 complete and 0 interrupted iterations
+sync      [  36% ] 001/050 VUs  0m21.4s/1m0s  100.00 iters/s
+uploads   [  36% ] 010/100 VUs  0m21.4s/1m0s  20.00 iters/s
+
+running (0m24.0s), 012/150 VUs, 2679 complete and 0 interrupted iterations
+sync      [  37% ] 001/050 VUs  0m22.4s/1m0s  100.00 iters/s
+uploads   [  37% ] 011/100 VUs  0m22.4s/1m0s  20.00 iters/s
+
+running (0m25.0s), 011/150 VUs, 2800 complete and 0 interrupted iterations
+sync      [  39% ] 001/050 VUs  0m23.4s/1m0s  100.00 iters/s
+uploads   [  39% ] 010/100 VUs  0m23.4s/1m0s  20.00 iters/s
+
+running (0m26.0s), 012/150 VUs, 2919 complete and 0 interrupted iterations
+sync      [  41% ] 001/050 VUs  0m24.4s/1m0s  100.00 iters/s
+uploads   [  41% ] 011/100 VUs  0m24.4s/1m0s  20.00 iters/s
+
+running (0m27.0s), 012/150 VUs, 3039 complete and 0 interrupted iterations
+sync      [  42% ] 001/050 VUs  0m25.4s/1m0s  100.00 iters/s
+uploads   [  42% ] 011/100 VUs  0m25.4s/1m0s  20.00 iters/s
+
+running (0m28.0s), 011/150 VUs, 3160 complete and 0 interrupted iterations
+sync      [  44% ] 001/050 VUs  0m26.4s/1m0s  100.00 iters/s
+uploads   [  44% ] 010/100 VUs  0m26.4s/1m0s  20.00 iters/s
+
+running (0m29.0s), 012/150 VUs, 3279 complete and 0 interrupted iterations
+sync      [  46% ] 001/050 VUs  0m27.4s/1m0s  100.00 iters/s
+uploads   [  46% ] 011/100 VUs  0m27.4s/1m0s  20.00 iters/s
+
+running (0m30.0s), 011/150 VUs, 3400 complete and 0 interrupted iterations
+sync      [  47% ] 001/050 VUs  0m28.4s/1m0s  100.00 iters/s
+uploads   [  47% ] 010/100 VUs  0m28.4s/1m0s  20.00 iters/s
+
+running (0m31.0s), 011/150 VUs, 3520 complete and 0 interrupted iterations
+sync      [  49% ] 001/050 VUs  0m29.4s/1m0s  100.00 iters/s
+uploads   [  49% ] 010/100 VUs  0m29.4s/1m0s  20.00 iters/s
+
+running (0m32.0s), 038/150 VUs, 3613 complete and 0 interrupted iterations
+sync      [  51% ] 024/050 VUs  0m30.4s/1m0s  100.00 iters/s
+uploads   [  51% ] 014/100 VUs  0m30.4s/1m0s  20.00 iters/s
+
+running (0m33.0s), 024/163 VUs, 3734 complete and 0 interrupted iterations
+sync      [  52% ] 001/063 VUs  0m31.4s/1m0s  100.00 iters/s
+uploads   [  52% ] 023/100 VUs  0m31.4s/1m0s  20.00 iters/s
+
+running (0m34.0s), 011/163 VUs, 3867 complete and 0 interrupted iterations
+sync      [  54% ] 001/063 VUs  0m32.4s/1m0s  100.00 iters/s
+uploads   [  54% ] 010/100 VUs  0m32.4s/1m0s  20.00 iters/s
+
+running (0m35.0s), 012/163 VUs, 3986 complete and 0 interrupted iterations
+sync      [  56% ] 001/063 VUs  0m33.4s/1m0s  100.00 iters/s
+uploads   [  56% ] 011/100 VUs  0m33.4s/1m0s  20.00 iters/s
+
+running (0m36.0s), 011/163 VUs, 4107 complete and 0 interrupted iterations
+sync      [  57% ] 001/063 VUs  0m34.4s/1m0s  100.00 iters/s
+uploads   [  57% ] 010/100 VUs  0m34.4s/1m0s  20.00 iters/s
+
+running (0m37.0s), 011/163 VUs, 4227 complete and 0 interrupted iterations
+sync      [  59% ] 001/063 VUs  0m35.4s/1m0s  100.00 iters/s
+uploads   [  59% ] 010/100 VUs  0m35.4s/1m0s  20.00 iters/s
+
+running (0m38.0s), 012/163 VUs, 4346 complete and 0 interrupted iterations
+sync      [  61% ] 001/063 VUs  0m36.4s/1m0s  100.00 iters/s
+uploads   [  61% ] 011/100 VUs  0m36.4s/1m0s  20.00 iters/s
+
+running (0m39.0s), 011/163 VUs, 4467 complete and 0 interrupted iterations
+sync      [  62% ] 001/063 VUs  0m37.4s/1m0s  100.00 iters/s
+uploads   [  62% ] 010/100 VUs  0m37.4s/1m0s  20.00 iters/s
+
+running (0m40.0s), 012/163 VUs, 4586 complete and 0 interrupted iterations
+sync      [  64% ] 001/063 VUs  0m38.4s/1m0s  100.00 iters/s
+uploads   [  64% ] 011/100 VUs  0m38.4s/1m0s  20.00 iters/s
+
+running (0m41.0s), 011/163 VUs, 4707 complete and 0 interrupted iterations
+sync      [  66% ] 001/063 VUs  0m39.4s/1m0s  100.00 iters/s
+uploads   [  66% ] 010/100 VUs  0m39.4s/1m0s  20.00 iters/s
+
+running (0m42.0s), 011/163 VUs, 4827 complete and 0 interrupted iterations
+sync      [  67% ] 001/063 VUs  0m40.4s/1m0s  100.00 iters/s
+uploads   [  67% ] 010/100 VUs  0m40.4s/1m0s  20.00 iters/s
+
+running (0m43.0s), 010/163 VUs, 4948 complete and 0 interrupted iterations
+sync      [  69% ] 000/063 VUs  0m41.4s/1m0s  100.00 iters/s
+uploads   [  69% ] 010/100 VUs  0m41.4s/1m0s  20.00 iters/s
+
+running (0m44.0s), 011/163 VUs, 5067 complete and 0 interrupted iterations
+sync      [  71% ] 001/063 VUs  0m42.4s/1m0s  100.00 iters/s
+uploads   [  71% ] 010/100 VUs  0m42.4s/1m0s  20.00 iters/s
+
+running (0m45.0s), 012/163 VUs, 5186 complete and 0 interrupted iterations
+sync      [  72% ] 001/063 VUs  0m43.4s/1m0s  100.00 iters/s
+uploads   [  72% ] 011/100 VUs  0m43.4s/1m0s  20.00 iters/s
+
+running (0m46.0s), 011/163 VUs, 5307 complete and 0 interrupted iterations
+sync      [  74% ] 001/063 VUs  0m44.4s/1m0s  100.00 iters/s
+uploads   [  74% ] 010/100 VUs  0m44.4s/1m0s  20.00 iters/s
+
+running (0m47.0s), 010/163 VUs, 5428 complete and 0 interrupted iterations
+sync      [  76% ] 000/063 VUs  0m45.4s/1m0s  100.00 iters/s
+uploads   [  76% ] 010/100 VUs  0m45.4s/1m0s  20.00 iters/s
+
+running (0m48.0s), 011/163 VUs, 5547 complete and 0 interrupted iterations
+sync      [  77% ] 001/063 VUs  0m46.4s/1m0s  100.00 iters/s
+uploads   [  77% ] 010/100 VUs  0m46.4s/1m0s  20.00 iters/s
+
+running (0m49.0s), 011/163 VUs, 5667 complete and 0 interrupted iterations
+sync      [  79% ] 001/063 VUs  0m47.4s/1m0s  100.00 iters/s
+uploads   [  79% ] 010/100 VUs  0m47.4s/1m0s  20.00 iters/s
+
+running (0m50.0s), 011/163 VUs, 5787 complete and 0 interrupted iterations
+sync      [  81% ] 001/063 VUs  0m48.4s/1m0s  100.00 iters/s
+uploads   [  81% ] 010/100 VUs  0m48.4s/1m0s  20.00 iters/s
+
+running (0m51.0s), 012/163 VUs, 5906 complete and 0 interrupted iterations
+sync      [  82% ] 001/063 VUs  0m49.4s/1m0s  100.00 iters/s
+uploads   [  82% ] 011/100 VUs  0m49.4s/1m0s  20.00 iters/s
+
+running (0m52.0s), 011/163 VUs, 6027 complete and 0 interrupted iterations
+sync      [  84% ] 001/063 VUs  0m50.4s/1m0s  100.00 iters/s
+uploads   [  84% ] 010/100 VUs  0m50.4s/1m0s  20.00 iters/s
+
+running (0m53.0s), 011/163 VUs, 6147 complete and 0 interrupted iterations
+sync      [  86% ] 001/063 VUs  0m51.4s/1m0s  100.00 iters/s
+uploads   [  86% ] 010/100 VUs  0m51.4s/1m0s  20.00 iters/s
+
+running (0m54.0s), 011/163 VUs, 6267 complete and 0 interrupted iterations
+sync      [  87% ] 001/063 VUs  0m52.4s/1m0s  100.00 iters/s
+uploads   [  87% ] 010/100 VUs  0m52.4s/1m0s  20.00 iters/s
+
+running (0m55.0s), 012/163 VUs, 6386 complete and 0 interrupted iterations
+sync      [  89% ] 001/063 VUs  0m53.4s/1m0s  100.00 iters/s
+uploads   [  89% ] 011/100 VUs  0m53.4s/1m0s  20.00 iters/s
+
+running (0m56.0s), 011/163 VUs, 6507 complete and 0 interrupted iterations
+sync      [  91% ] 001/063 VUs  0m54.4s/1m0s  100.00 iters/s
+uploads   [  91% ] 010/100 VUs  0m54.4s/1m0s  20.00 iters/s
+
+running (0m57.0s), 011/163 VUs, 6627 complete and 0 interrupted iterations
+sync      [  92% ] 001/063 VUs  0m55.4s/1m0s  100.00 iters/s
+uploads   [  92% ] 010/100 VUs  0m55.4s/1m0s  20.00 iters/s
+
+running (0m58.0s), 012/163 VUs, 6746 complete and 0 interrupted iterations
+sync      [  94% ] 001/063 VUs  0m56.4s/1m0s  100.00 iters/s
+uploads   [  94% ] 011/100 VUs  0m56.4s/1m0s  20.00 iters/s
+
+running (0m59.0s), 011/163 VUs, 6867 complete and 0 interrupted iterations
+sync      [  96% ] 001/063 VUs  0m57.4s/1m0s  100.00 iters/s
+uploads   [  96% ] 010/100 VUs  0m57.4s/1m0s  20.00 iters/s
+
+running (1m00.0s), 012/163 VUs, 6986 complete and 0 interrupted iterations
+sync      [  97% ] 001/063 VUs  0m58.4s/1m0s  100.00 iters/s
+uploads   [  97% ] 011/100 VUs  0m58.4s/1m0s  20.00 iters/s
+
+running (1m01.0s), 011/163 VUs, 7107 complete and 0 interrupted iterations
+sync      [  99% ] 001/063 VUs  0m59.4s/1m0s  100.00 iters/s
+uploads   [  99% ] 010/100 VUs  0m59.4s/1m0s  20.00 iters/s
+
+running (1m02.0s), 003/163 VUs, 7186 complete and 0 interrupted iterations
+sync    ✓ [ 100% ] 000/063 VUs  1m0s  100.00 iters/s
+uploads ↓ [ 100% ] 011/100 VUs  1m0s  20.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{name:GET /v1/sync}
+    ✓ 'p(95)<150' p(95)=4.38ms
+
+    http_req_duration{name:POST /v1/receipts}
+    ✓ 'p(95)<300' p(95)=19.95ms
+
+    http_req_duration{name:POST /v1/sync}
+    ✓ 'p(95)<150' p(95)=7.94ms
+
+    receipt_end_to_end_ms
+    ✓ 'p(95)<5000' p(95)=536ms
+
+    unexpected_status
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1201    19.343184/s
+    checks_succeeded...: 100.00% 1201 out of 1201
+    checks_failed......: 0.00%   0 out of 1201
+
+    ✓ upload 202
+
+    CUSTOM
+    receipt_end_to_end_ms..........: avg=523.04ms min=510ms   med=515ms  max=1.15s    p(90)=522ms    p(95)=536ms   
+    receipts_extracted.............: 1201   19.343184/s
+    unexpected_status..............: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=6.27ms   min=95.76µs med=3.56ms max=651.37ms p(90)=7.58ms   p(95)=9.29ms  
+      { expected_response:true }...: avg=6.27ms   min=95.76µs med=3.56ms max=651.37ms p(90)=7.58ms   p(95)=9.29ms  
+      { name:GET /v1/sync }........: avg=3.38ms   min=1.47ms  med=2.36ms max=336.58ms p(90)=3.24ms   p(95)=4.38ms  
+      { name:POST /v1/receipts }...: avg=14.35ms  min=6.51ms  med=8.58ms max=651.37ms p(90)=12.35ms  p(95)=19.95ms 
+      { name:POST /v1/sync }.......: avg=8.56ms   min=1.73ms  med=4.31ms max=602.94ms p(90)=5.94ms   p(95)=7.94ms  
+    http_req_failed................: 0.00%  0 out of 15876
+    http_reqs......................: 15876  255.69724/s
+
+    EXECUTION
+    dropped_iterations.............: 13     0.209377/s
+    iteration_duration.............: avg=97.6ms   min=4.71ms  med=7.2ms  max=1.15s    p(90)=514.33ms p(95)=516.43ms
+    iterations.....................: 7189   115.785302/s
+    vus............................: 3      min=0          max=38 
+    vus_max........................: 163    min=150        max=163
+
+    NETWORK
+    data_received..................: 20 MB  326 kB/s
+    data_sent......................: 376 MB 6.1 MB/s
+
+
+
+
+running (1m02.1s), 000/163 VUs, 7189 complete and 0 interrupted iterations
+sync    ✓ [ 100% ] 000/063 VUs  1m0s  100.00 iters/s
+uploads ✓ [ 100% ] 000/100 VUs  1m0s  20.00 iters/s
