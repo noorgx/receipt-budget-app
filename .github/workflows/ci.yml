@@ -1,0 +1,90 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: lint, types, contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: Biome (lint + format)
+        run: npx biome ci .
+      - name: Type check (core, contracts, api, mobile)
+        run: npm run typecheck
+      - name: OpenAPI contract is up to date
+        run: npx tsx apps/api/scripts/export-openapi.ts && git diff --exit-code contracts/openapi.json
+      - name: npm audit (production deps, high and above)
+        run: npm audit --omit=dev --audit-level=high
+
+  test-api:
+    name: core + API tests (Testcontainers Postgres 17, Valkey 8)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm test --workspace @receipts/core
+      - run: npm test --workspace @receipts/api
+
+  test-mobile:
+    name: mobile tests + web bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm test --workspace @receipts/mobile
+      - name: Bundle check (Metro web export)
+        run: npx expo export --platform web --output-dir dist-web
+        working-directory: apps/mobile
+
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: deploy/terraform
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: 1.14.x }
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
+
+  security:
+    name: image build and scans
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -f apps/api/Dockerfile -t receipts-api:ci .
+      - name: Trivy image (fixable high and critical)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: receipts-api:ci
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: Trivy config (Dockerfile, Terraform)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: config
+          scan-ref: .
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+          trivyignores: .trivyignore
