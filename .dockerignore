@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/.data
+**/.expo
+**/*.log
+apps/mobile
+.git
+.github
+docs
+deploy
+loadtest
