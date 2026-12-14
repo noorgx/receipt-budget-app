@@ -1,0 +1,21 @@
+# Device flow (Android emulator or iOS simulator, development build, API running):
+#   maestro test apps/mobile/.maestro/scan-and-budget.yaml
+# The gallery step depends on the device's photo picker; put a receipt photo in the gallery first.
+appId: dev.showcase.receiptbudget
+---
+- launchApp:
+    clearState: true
+- tapOn: Budgets
+- tapOn: Groceries budget
+- inputText: "50"
+- hideKeyboard
+- tapOn: Scan
+- tapOn: Choose from photos
+- tapOn:
+    point: 50%,30%
+- extendedWaitUntil:
+    visible: Reading the receipt
+    timeout: 20000
+- tapOn: Overview
+- assertVisible: This month
+- assertVisible: Groceries
