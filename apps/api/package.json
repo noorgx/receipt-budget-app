@@ -23,7 +23,7 @@
     "@receipts/core": "1.0.0",
     "bullmq": "^6.7.14",
     "drizzle-orm": "^0.45.4",
-    "hono": "^4.13.26",
+    "hono": "^5.0.1",
     "ioredis": "^5.8.2",
     "pino": "^10.4.0",
     "postgres": "^3.4.7",
