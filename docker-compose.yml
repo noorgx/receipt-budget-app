@@ -1,0 +1,62 @@
+# Local backend: docker compose up -d --build
+name: receipts
+
+x-api: &api
+  build: { context: ., dockerfile: apps/api/Dockerfile }
+  image: receipts-api:local
+  environment:
+    DATABASE_URL: postgres://receipts:receipts@postgres:5432/receipts
+    REDIS_URL: redis://redis:6379
+    JWT_SECRET: local-dev-secret-change-me-0123456789
+    EXTRACTOR: ${EXTRACTOR:-fake}
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    BLOB_DRIVER: local
+    BLOB_LOCAL_DIR: /data/receipts
+    REVENUECAT_WEBHOOK_SECRET: local-webhook-secret-123
+    UPLOADS_PER_MINUTE: ${UPLOADS_PER_MINUTE:-12}
+    CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8081,http://localhost:4173}
+    RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-120}
+    EXTRACTION_CONCURRENCY: ${EXTRACTION_CONCURRENCY:-4}
+    EXTRACTION_RATE_PER_MINUTE: ${EXTRACTION_RATE_PER_MINUTE:-120}
+  volumes: [receipts:/data/receipts]
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+    migrate: { condition: service_completed_successfully }
+  restart: unless-stopped
+
+services:
+  api:
+    <<: *api
+    ports: ["3000:3000"]
+
+  worker:
+    <<: *api
+    command: ["node", "--enable-source-maps", "dist/worker.js"]
+    healthcheck: { disable: true }
+
+  migrate:
+    image: receipts-api:local
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    command: ["node", "dist/migrate.js"]
+    environment:
+      DATABASE_URL: postgres://receipts:receipts@postgres:5432/receipts
+      MIGRATIONS_DIR: ./drizzle
+    depends_on: { postgres: { condition: service_healthy } }
+    restart: "no"
+
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: receipts, POSTGRES_PASSWORD: receipts, POSTGRES_DB: receipts }
+    ports: ["5432:5432"]
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "receipts"], interval: 3s, retries: 30 }
+
+  redis:
+    image: valkey/valkey:8-alpine
+    command: ["valkey-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    healthcheck: { test: ["CMD", "valkey-cli", "ping"], interval: 3s }
+
+volumes:
+  pg:
+  receipts:

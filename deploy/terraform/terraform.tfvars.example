@@ -1,0 +1,7 @@
+location                  = "westeurope"
+environment               = "prod"
+image_tag                 = "1.0.0"
+alert_email               = "ops@example.com"
+anthropic_api_key         = "set-from-a-secret-store-not-here"
+revenuecat_webhook_secret = "set-from-a-secret-store-not-here"
+deployer_ip_cidrs         = ["203.0.113.10/32"]
