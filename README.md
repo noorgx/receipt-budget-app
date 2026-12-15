@@ -10,6 +10,16 @@ Phone app: photograph a receipt, Claude reads it, spending shows up against mont
 
 ![Containers](docs/diagrams/02-containers.png)
 
+## Screenshots
+The Expo app rendered for web (react-native-web) at phone size, against the local backend with the fake extractor (no tokens spent). Receipts were added through the Scan screen; the same photo sent twice was charged once.
+
+| | | | |
+|---|---|---|---|
+| ![Overview](docs/screenshots/01-overview.png) **Month overview:** total, category ring, budget pace (Groceries on pace to overshoot) | ![Receipt](docs/screenshots/05-receipt-review.png) **Receipt review:** extracted lines, category per line | ![Recategorized](docs/screenshots/06-category-picker.png) **Tap to change category** (saved offline first, synced) | ![Budgets](docs/screenshots/04-budgets.png) **Monthly budgets** per category |
+| ![Receipts](docs/screenshots/03-receipts.png) **Receipts** list | ![Scan](docs/screenshots/02-scan.png) **Scan** with the monthly quota | ![Settings](docs/screenshots/07-settings.png) **Settings:** plan, quota, offline upload queue, OTA channel | |
+
+Camera capture and the RevenueCat paywall run only in a native build (owner todo: EAS build, RevenueCat and store accounts).
+
 ## How it works
 
 | Concern       | How                                                                                                                                                              |
