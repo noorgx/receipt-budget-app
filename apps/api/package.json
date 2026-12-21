@@ -33,13 +33,13 @@
     "uuid": "^13.0.0"
   },
   "devDependencies": {
-    "@testcontainers/postgresql": "^12.2.2",
-    "@testcontainers/redis": "^12.2.2",
-    "@types/node": "^24.10.0",
+    "@testcontainers/postgresql": "^12.2.3",
+    "@testcontainers/redis": "^12.2.3",
+    "@types/node": "^26.6.12",
     "drizzle-kit": "^0.31.11",
     "tsx": "^4.20.6",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2",
-    "tsup": "^8.5.0"
+    "tsup": "^9.0.0"
   }
 }
